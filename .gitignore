@@ -1,0 +1,36 @@
+# Operating System
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+*~
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Logs & Temporary Files
+*.log
+*.tmp
+*.bak
+
+# Frontend / Node (if added later)
+node_modules/
+dist/
+build/
+.cache/
+coverage/
+
+# Python (e.g. local http.server / scripts)
+__pycache__/
+*.py[cod]

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>數值計算機</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">fx</span>
+        <h1 class="brand-title">數值計算機</h1>
+      </div>
+
+      <div class="header-controls">
+        <div class="mode-switch" role="group" aria-label="計算機模式">
+          <button type="button" class="mode-btn is-active" data-mode="standard" aria-pressed="true">標準</button>
+          <button type="button" class="mode-btn" data-mode="scientific" aria-pressed="false">科學</button>
+        </div>
+
+        <button
+          type="button"
+          id="angleToggle"
+          class="pill-btn is-hidden"
+          aria-label="切換角度單位"
+          title="切換角度單位 (DEG / RAD)"
+        >DEG</button>
+
+        <button
+          type="button"
+          id="themeToggle"
+          class="pill-btn theme-btn"
+          aria-label="切換深淺主題"
+          title="切換深淺主題"
+        >淺色</button>
+      </div>
+    </header>
+
+    <main class="calculator-layout">
+      <section class="calculator-card" aria-label="計算機主體">
+        <div class="display-panel" aria-live="polite">
+          <div class="display-top-row">
+            <div id="expressionDisplay" class="expression-display" title="算式"></div>
+            <button type="button" id="copyBtn" class="copy-btn" aria-label="複製結果">複製</button>
+          </div>
+          <div id="mainDisplay" class="main-display" role="textbox" aria-readonly="true" aria-label="目前數值">0</div>
+          <div id="previewDisplay" class="preview-display"></div>
+        </div>
+
+        <div id="scientificPanel" class="keypad-scientific is-hidden" aria-label="科學計算按鍵">
+          <button type="button" class="key key-sci" data-value="(">(</button>
+          <button type="button" class="key key-sci" data-value=")">)</button>
+          <button type="button" class="key key-sci" data-action="square" aria-label="平方">x²</button>
+          <button type="button" class="key key-sci" data-func="sqrt" aria-label="平方根">√</button>
+          <button type="button" class="key key-sci" data-value="^" aria-label="次方">xʸ</button>
+
+          <button type="button" class="key key-sci" data-func="sin">sin</button>
+          <button type="button" class="key key-sci" data-func="cos">cos</button>
+          <button type="button" class="key key-sci" data-func="tan">tan</button>
+          <button type="button" class="key key-sci" data-func="log">log</button>
+          <button type="button" class="key key-sci" data-func="ln">ln</button>
+
+          <button type="button" class="key key-sci" data-value="π" aria-label="圓周率">π</button>
+          <button type="button" class="key key-sci" data-value="e" aria-label="自然對數底數">e</button>
+          <button type="button" class="key key-sci" data-action="reciprocal" aria-label="倒數">1/x</button>
+          <button type="button" class="key key-sci" data-value="!" aria-label="階乘">n!</button>
+          <button type="button" class="key key-sci" data-func="abs" aria-label="絕對值">|x|</button>
+        </div>
+
+        <div class="keypad-standard" aria-label="標準計算按鍵">
+          <button type="button" class="key key-util" data-action="clear" aria-label="全部清除">AC</button>
+          <button type="button" class="key key-util" data-action="backspace" aria-label="退格刪除">⌫</button>
+          <button type="button" class="key key-util" data-value="%" aria-label="百分比">%</button>
+          <button type="button" class="key key-op" data-value="÷" aria-label="除以">÷</button>
+
+          <button type="button" class="key key-num" data-value="7">7</button>
+          <button type="button" class="key key-num" data-value="8">8</button>
+          <button type="button" class="key key-num" data-value="9">9</button>
+          <button type="button" class="key key-op" data-value="×" aria-label="乘以">×</button>
+
+          <button type="button" class="key key-num" data-value="4">4</button>
+          <button type="button" class="key key-num" data-value="5">5</button>
+          <button type="button" class="key key-num" data-value="6">6</button>
+          <button type="button" class="key key-op" data-value="−" aria-label="減去">−</button>
+
+          <button type="button" class="key key-num" data-value="1">1</button>
+          <button type="button" class="key key-num" data-value="2">2</button>
+          <button type="button" class="key key-num" data-value="3">3</button>
+          <button type="button" class="key key-op" data-value="+" aria-label="加上">+</button>
+
+          <button type="button" class="key key-num" data-action="negate" aria-label="正負號切換">±</button>
+          <button type="button" class="key key-num" data-value="0">0</button>
+          <button type="button" class="key key-num" data-value=".">.</button>
+          <button type="button" class="key key-eq" data-action="evaluate" aria-label="等於">=</button>
+        </div>
+
+        <p class="keyboard-hint">支援鍵盤輸入：0-9、+ - * / ( )、Enter、Backspace、Esc</p>
+      </section>
+
+      <aside class="history-panel" aria-label="計算紀錄">
+        <div class="history-header">
+          <h2 class="history-title">計算紀錄</h2>
+          <button type="button" id="clearHistoryBtn" class="clear-history-btn">清除</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="history-empty">尚無計算紀錄</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="calculator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
